@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Photo Filters</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10101c;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px}
+h1{color:#d58cff}
+p{color:#bbb}
+.container{max-width:500px;margin:auto}
+.upload{border:2px dashed #a65cff;border-radius:18px;padding:35px;text-align:center;margin:20px 0}
+button{border:0;border-radius:12px;padding:13px 18px;background:#a34cff;color:white;font-size:15px;margin:5px;cursor:pointer}
+input{display:none}
+img{width:100%;border-radius:15px;margin-top:15px}
+.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.filters button{background:#29243b}
+#status{text-align:center;color:#d58cff}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>✨ AI Photo Filters</h1>
+<p>Transform your photos with creative effects</p>
+</header>
+
+<div class="upload">
+<h2>Choose Your Photo 📸</h2>
+<label for="photo">
+<button>Select Photo</button>
+</label>
+<input type="file" id="photo" accept="image/*">
+<div id="preview"></div>
+</div>
+
+<h3>Creative Filters</h3>
+<div class="filters">
+<button onclick="filter('none')">Original</button>
+<button onclick="filter('grayscale(1)')">Black & White</button>
+<button onclick="filter('sepia(1)')">Vintage</button>
+<button onclick="filter('saturate(2)')">Vivid</button>
+<button onclick="filter('contrast(1.5)')">Contrast</button>
+<button onclick="filter('brightness(1.3)')">Bright</button>
+<button onclick="filter('hue-rotate(90deg)')">Color Magic</button>
+<button onclick="filter('blur(2px)')">Dream</button>
+</div>
+
+<p id="status">Your creativity starts here ✨</p>
+</div>
+
+<script>
+const photo=document.getElementById('photo');
+let image=null;
+
+photo.onchange=function(){
+const file=this.files[0];
+if(!file)return;
+const url=URL.createObjectURL(file);
+document.getElementById('preview').innerHTML=
+'<img id="result" src="'+url+'">';
+image=document.getElementById('result');
+};
+
+function filter(effect){
+if(!image){
+document.getElementById('status').textContent='Please select a photo first!';
+return;
+}
+image.style.filter=effect;
+document.getElementById('status').textContent='Filter applied successfully ✨';
+}
+</script>
+</body>
+</html>
